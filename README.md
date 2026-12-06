@@ -120,7 +120,7 @@ and [RAGECOOP-V Client Nightly (`1.5.12.x`)](https://github.com/RAGECOOP/RAGECOO
 instead of the SHVDN nightly, and a RAGECOOP-V client built from the
 `enhanced-port` branch (the stock client fails on Enhanced because of Legacy-only
 memory patterns). The server and the Grand Coop V resource are the same for both
-editions. Two Enhanced-specific install details matter:
+editions. Full guide: [docs/enhanced/host-and-join.md](docs/enhanced/host-and-join.md); changelist: [docs/enhanced/CHANGES.md](docs/enhanced/CHANGES.md). Two Enhanced-specific install details matter:
 
 - Copy **`xinput1_4.dll`** from ScriptHookV's `bin` folder as well as
   `dinput8.dll`. `xinput1_4.dll` is the Enhanced ASI loader; without it
