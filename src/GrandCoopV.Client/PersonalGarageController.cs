@@ -881,7 +881,7 @@ namespace GrandCoopV.Client
             }
             RemoveBlipSafe(ref _homeBlip);
             ApartmentPropertyDef prop = ApartmentCatalog.GetById(_state.ActivePropertyId);
-            Blip b = Blip.Create(new Vector3(prop.DoorX, prop.DoorY, prop.DoorZ));
+            Blip b = World.CreateBlip(new Vector3(prop.DoorX, prop.DoorY, prop.DoorZ));
             if (b != null && b.Exists())
             {
                 b.Sprite = BlipSprite.Safehouse;

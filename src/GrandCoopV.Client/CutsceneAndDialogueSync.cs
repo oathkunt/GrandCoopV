@@ -28,37 +28,45 @@ namespace GrandCoopV.Client
 
             try
             {
-                // Exact Rockstar dialogue_handler.ysc array-length fingerprint:
-                // base - 421 == 70 (line labels), base == 16 (active speakers),
-                // base + 165 == 16 (queued speakers), base + 336 == 30, base + 517 == 30
-                for (int b = 18000; b <= 26500; b++)
-                {
-                    if (ReadGlobalInt(b) != 16) continue;
-                    if (ReadGlobalInt(b + 165) != 16) continue;
-                    if (ReadGlobalInt(b - 421) == 70 &&
-                        ReadGlobalInt(b + 336) == 30 &&
-                        ReadGlobalInt(b + 517) == 30)
-                    {
-                        _dialogueBase = b;
-                        if (API.Logger != null) API.Logger.Info("[StoryCoopSync] Auto-discovered dialogue_handler base global = " + b);
-                        return;
-                    }
-                }
-                // Secondary fallback if only 16 / 16 / -99 matches
-                for (int b = 18000; b <= 26500; b++)
-                {
-                    if (ReadGlobalInt(b) == 16 &&
-                        ReadGlobalInt(b + 165) == 16 &&
-                        ReadGlobalInt(b + 161) == -99)
-                    {
-                        _dialogueBase = b;
-                        if (API.Logger != null) API.Logger.Info("[StoryCoopSync] Fallback dialogue_handler base global = " + b);
-                        return;
-                    }
-                }
+                // Legacy builds keep the base inside 18000-26500. GTA V Enhanced builds can shift the
+                // global layout, so scan a wider window only when the Legacy window has no match.
+                if (TryDiscoverDialogueBase(18000, 26500) || TryDiscoverDialogueBase(8000, 60000)) return;
                 if (API.Logger != null) API.Logger.Warning("[StoryCoopSync] Could not auto-discover dialogue_handler global base");
             }
             catch (Exception coopEx) { CoopLog.WarnThrottled("StoryCoopSyncClient.DiscoverDialogueGlobals", coopEx); }
+        }
+
+        private bool TryDiscoverDialogueBase(int from, int to)
+        {
+            // Exact Rockstar dialogue_handler.ysc array-length fingerprint:
+            // base - 421 == 70 (line labels), base == 16 (active speakers),
+            // base + 165 == 16 (queued speakers), base + 336 == 30, base + 517 == 30
+            for (int b = from; b <= to; b++)
+            {
+                if (ReadGlobalInt(b) != 16) continue;
+                if (ReadGlobalInt(b + 165) != 16) continue;
+                if (ReadGlobalInt(b - 421) == 70 &&
+                    ReadGlobalInt(b + 336) == 30 &&
+                    ReadGlobalInt(b + 517) == 30)
+                {
+                    _dialogueBase = b;
+                    if (API.Logger != null) API.Logger.Info("[StoryCoopSync] Auto-discovered dialogue_handler base global = " + b);
+                    return true;
+                }
+            }
+            // Secondary fallback if only 16 / 16 / -99 matches
+            for (int b = from; b <= to; b++)
+            {
+                if (ReadGlobalInt(b) == 16 &&
+                    ReadGlobalInt(b + 165) == 16 &&
+                    ReadGlobalInt(b + 161) == -99)
+                {
+                    _dialogueBase = b;
+                    if (API.Logger != null) API.Logger.Info("[StoryCoopSync] Fallback dialogue_handler base global = " + b);
+                    return true;
+                }
+            }
+            return false;
         }
 
         private static int ReadGlobalInt(int index)
