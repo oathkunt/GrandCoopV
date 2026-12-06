@@ -114,6 +114,14 @@ Legacy (PC) with BattlEye disabled (`-nobattleye`),
 [ScriptHookVDotNet v3.7.0 Nightly](https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases),
 and [RAGECOOP-V Client Nightly (`1.5.12.x`)](https://github.com/RAGECOOP/RAGECOOP-V/releases/tag/nightly).
 
+**GTA V Enhanced (experimental):** use the latest
+[ScriptHookV](http://www.dev-c.com/gtav/scripthookv/),
+[ScriptHookVDotNet Enhanced](https://github.com/Chiheb-Bacha/ScriptHookVDotNetEnhanced/releases)
+instead of the SHVDN nightly, and a RAGECOOP-V client built from the
+`enhanced-port` branch (the stock client fails on Enhanced because of Legacy-only
+memory patterns). The server and the Grand Coop V resource are the same for both
+editions. Enhanced support has not been playtested end to end yet.
+
 For the full walkthrough (Windows & Linux/Proton launch options, exact folder
 layout, `Settings.xml` flags, port forwarding, and log troubleshooting), see
 the **[Getting started guide](docs/getting-started.md)**.
@@ -221,8 +229,9 @@ one-time migration from legacy `StoryCoopSync/` config and profile folders.
 - Switching the Host mid-mission resets the active mission state for the new
   Host's save; swap hosts in free-roam between missions for the cleanest
   handoff.
-- Only GTA V Legacy is supported (RAGECOOP-V and ScriptHookVDotNet3 do not run
-  on GTA V Enhanced).
+- GTA V Enhanced support is experimental and needs ScriptHookVDotNet Enhanced plus
+  the patched RAGECOOP-V client (see Install). Stock RAGECOOP-V does not run on
+  GTA V Enhanced.
 
 Found something else? [Open an issue](https://github.com/BreadChaser/GrandCoopV/issues/new)
 with your `RageCoop.Server` log and `ScriptHookVDotNet.log` if you can.

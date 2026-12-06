@@ -156,8 +156,8 @@ function Resolve-TargetGameDir {
         Write-Host ""
         Write-Host "[WARNING] Found GTA V Enhanced at:" -ForegroundColor Red
         Write-Host "  $enhanced" -ForegroundColor Red
-        Write-Host "GTA V Enhanced is NOT supported by ScriptHookVDotNet3 or RAGECOOP-V." -ForegroundColor Red
-        Write-Host "Install 'Grand Theft Auto V Legacy' (the version with GTA5.exe) to play Grand Coop V." -ForegroundColor Yellow
+        Write-Host "This helper only installs the Legacy stack (SHVDN nightly + stock RAGECOOP-V)." -ForegroundColor Red
+        Write-Host "For GTA V Enhanced, install ScriptHookVDotNet Enhanced and the patched RAGECOOP-V client manually (see README, Install)." -ForegroundColor Yellow
         Write-Host ""
     } else {
         Write-Host "Could not auto-detect your GTA V Legacy folder." -ForegroundColor Yellow
