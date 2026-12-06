@@ -120,7 +120,19 @@ and [RAGECOOP-V Client Nightly (`1.5.12.x`)](https://github.com/RAGECOOP/RAGECOO
 instead of the SHVDN nightly, and a RAGECOOP-V client built from the
 `enhanced-port` branch (the stock client fails on Enhanced because of Legacy-only
 memory patterns). The server and the Grand Coop V resource are the same for both
-editions. Enhanced support has not been playtested end to end yet.
+editions. Two Enhanced-specific install details matter:
+
+- Copy **`xinput1_4.dll`** from ScriptHookV's `bin` folder as well as
+  `dinput8.dll`. `xinput1_4.dll` is the Enhanced ASI loader; without it
+  ScriptHookV never starts and F9 does nothing.
+- Put **LemonUI 2.x** (for example the official v2.2 `SHVDN3/LemonUI.SHVDN3.dll`)
+  in `scripts\`. The F7 and F6 menus need it, and the 1.10 copy that ships with
+  RAGECOOP-V throws `MissingMethodException` on F7. RAGECOOP-V's own menu works
+  with LemonUI 2.2.
+
+Enhanced has been smoke-tested on game build 1.0.1158.16 with ScriptHookV
+v3889.0/1158.13: the F9 menu, connecting to a local server, Grand Coop V loading
+and the F7 menu all work. Full co-op play has not been tested yet.
 
 For the full walkthrough (Windows & Linux/Proton launch options, exact folder
 layout, `Settings.xml` flags, port forwarding, and log troubleshooting), see
